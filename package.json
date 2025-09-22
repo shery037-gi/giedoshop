@@ -1,0 +1,18 @@
+{
+  "name": "giedo-digital-mall",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=@giedo/api run start:dev",
+    "dev:web": "npm --workspace=@giedo/web run dev",
+    "build": "npm run build --workspace=@giedo/api && npm run build --workspace=@giedo/web",
+    "start": "concurrently \"npm --workspace=@giedo/api run start\" \"npm --workspace=@giedo/web run start\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.0"
+  }
+}
